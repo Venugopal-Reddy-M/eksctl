@@ -1,0 +1,37 @@
+# An example of ClusterConfig showing nodegroups with mixed instances (spot and on demand):
+---
+# apiVersion: eksctl.io/v1alpha5
+# kind: ClusterConfig
+
+# metadata:
+#     name: roboshop
+#     region: us-east-1
+
+# nodeGroups:
+#     - name: spot
+#       minSize: 2
+#       maxSize: 5
+#       instancesDistribution:
+#         maxPrice: 0.017
+#         instanceTypes: ["t3.small", "t3.medium"] # At least one instance type should be specified
+#         onDemandBaseCapacity: 0
+#         onDemandPercentageAboveBaseCapacity: 50
+#         spotInstancePools: 2
+#         spot: true
+
+
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+
+metadata:
+  name: roboshop
+  region: us-east-1
+
+managedNodeGroups:
+  - name: roboshop-spot
+    instanceTypes: ["t3.medium", "t3a.medium", "t2.medium"]
+    spot: true
+    desiredCapacity: 2
+    minSize: 1
+    maxSize: 3
+    volumeSize: 30
